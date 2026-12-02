@@ -1,4 +1,12 @@
-# c-pDP solver
+# GVNS-TTCS: threshold clique search for the conditional p-dispersion problem
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.01159-b31b1b.svg)](https://arxiv.org/abs/2612.01159)
+
+Code, instances and results for the paper
+
+> L. Milić, D. Urošević. *Threshold clique search within GRASP and VNS for the
+> conditional p-dispersion problem.* arXiv:2612.01159, 2026.
+> https://arxiv.org/abs/2612.01159
 
 C++20 implementation of our algorithm for the **conditional p-dispersion problem
 (c-pDP)**: given vertices with integer distances, a fixed set *Q* and an integer *p*,
@@ -131,6 +139,12 @@ and `Q`. The remaining keys repeat the configuration and report the run:
 `src/instance.cpp` reads the input formats. At the end of every run the objective is
 recomputed independently, through the reduced distance of Cherkesly and Contardo.
 
+**Note on arXiv v1.** Version 1 of the paper describes a shared per-run TTCS budget
+of 240·10⁶·*K* distance evaluations. This budget was never reached in any run and was
+removed from the code. The results are bit-identical with and without it, which we
+verified on all 27,944 runs behind the paper's tables. The description will be
+removed in the next version of the paper.
+
 ## Instances
 
 `instances/` contains the 860 instances of the paper, one file per instance in the
@@ -142,3 +156,17 @@ traveling salesman problem. We regenerated all of them, including the eliminatio
 Cherkesly and Contardo, so a file contains *Q* and only the candidates that remain
 after the elimination (see the paper). The largest one, `sra104815-p20-q5`
 (*n* = 77,288), needs about 24 GB of memory.
+
+## Citation
+
+```bibtex
+@misc{milic2026cpdp,
+  title         = {Threshold clique search within {GRASP} and {VNS} for the conditional $p$-dispersion problem},
+  author        = {Mili{\'c}, Luka and Uro{\v{s}}evi{\'c}, Dragan},
+  year          = {2026},
+  eprint        = {2612.01159},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC},
+  url           = {https://arxiv.org/abs/2612.01159}
+}
+```
